@@ -20,7 +20,7 @@
 
 在 Xcode：**File → Add Package Dependencies…**
 
-- 远程：`https://github.com/<你的账号>/OpenMobileStack`（推送到 GitHub 后）  
+- 远程：`https://github.com/JackZhong1998/NowBuild-appkit`  
 - 或 **Add Local…** 选择本仓库根目录。
 
 产品依赖：`OpenMobileStack`。
