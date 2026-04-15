@@ -31,9 +31,9 @@
 | `CLERK_PUBLISHABLE_KEY` | Clerk Publishable Key（`pk_` 开头） |
 | `SUPABASE_URL` | 项目 URL，如 `https://xxxx.supabase.co` |
 | `SUPABASE_ANON_KEY` | Supabase **anon / public** key（仅客户端使用，勿用 service_role） |
-| `SUPABASE_JWT_TEMPLATE` | Clerk 控制台里为 Supabase 准备的 **JWT 模板名称**，默认填 `supabase` |
+| `CLERK_JWT_TEMPLATE_SUPABASE` | Clerk 控制台里为 Supabase 准备的 **JWT 模板名称**；可省略，默认 `supabase` |
 | `STRIPE_PUBLISHABLE_KEY` | Stripe Publishable Key（测试环境 `pk_test_`） |
-| `STRIPE_MERCHANT_DISPLAY_NAME` | 支付页展示给用户的商户名称 |
+| `PAYMENT_MERCHANT_DISPLAY_NAME` | PaymentSheet 上展示的商户名称 |
 
 应用入口示例见仓库 [README](../README.md) 与 [Examples/OpenMobileStackDemo/DemoApp.swift](../Examples/OpenMobileStackDemo/DemoApp.swift)。
 
@@ -50,7 +50,7 @@
 
 ### 2.2 与 Supabase 集成（JWT 模板）
 
-Clerk 与 Supabase 的官方集成会生成面向 Supabase 的 JWT。请按 Clerk 文档完成 **Supabase 集成**（在 Clerk 侧连接你的 Supabase 项目），并确认 JWT 模板名称（常见为 `supabase`）。该名称必须与 plist 里 `SUPABASE_JWT_TEMPLATE` 一致。
+Clerk 与 Supabase 的官方集成会生成面向 Supabase 的 JWT。请按 Clerk 文档完成 **Supabase 集成**（在 Clerk 侧连接你的 Supabase 项目），并确认 JWT 模板名称（常见为 `supabase`）。该名称必须与 plist 里 `CLERK_JWT_TEMPLATE_SUPABASE` 一致（缺省时按 `supabase` 处理）。
 
 本库在创建 `SupabaseClient` 时使用：
 
@@ -61,7 +61,7 @@ Clerk 与 Supabase 的官方集成会生成面向 Supabase 的 JWT。请按 Cler
 
 - `MobileStackRuntime` 在初始化时调用 `Clerk.configure(publishableKey:)`。  
 - `MobileStackRootExperienceView` 会注入 `environment(Clerk.shared)`，供 Clerk自带的 `AuthView`、`UserProfileView` 使用。  
-- **用户管理**：第二个 Tab 使用 Clerk 的 `UserProfileView`（资料、安全、登出等）。
+- **用户管理**：**账户** Tab 使用 Clerk 的 `UserProfileView`（资料、安全、登出等）；另有 **支付** Tab 用于粘贴测试用 `client_secret`。
 
 ---
 
@@ -95,7 +95,7 @@ Clerk 与 Supabase 的官方集成会生成面向 Supabase 的 JWT。请按 Cler
 
 ### 4.2 客户端
 
-调用 `StripePaymentPresenter.presentPaymentSheet(paymentIntentClientSecret:merchantDisplayName:onFinish:)`。`merchantDisplayName` 建议与 plist 中 `STRIPE_MERCHANT_DISPLAY_NAME` 一致。
+调用 `StripePaymentPresenter.presentPaymentSheet(paymentIntentClientSecret:merchantDisplayName:completion:)`。`merchantDisplayName` 建议与 plist 中 `PAYMENT_MERCHANT_DISPLAY_NAME` 一致（代码里对应 `MobileStackConfiguration.paymentMerchantDisplayName`，也可用别名 `stripeMerchantDisplayName`）。
 
 若你暂时不做支付，可将 `STRIPE_PUBLISHABLE_KEY` 留空；`MobileStackRuntime` 会跳过设置 Stripe。
 
