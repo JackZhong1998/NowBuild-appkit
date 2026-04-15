@@ -108,7 +108,7 @@ Clerk 与 Supabase 的官方集成会生成面向 Supabase 的 JWT。请按 Cler
 ## 5. 运行与验证
 
 1. 选择模拟器或真机，**Run**。  
-2. 未登录时应看到 Clerk **登录/注册**界面；登录成功后进入双 Tab（首页 + 账户）。  
+2. 未登录时应看到 Clerk **登录/注册**界面；登录成功后进入 Tab界面（首页 + 支付示例 + 账户）。  
 3. 在 **账户** Tab 中测试资料与安全相关流程。  
 4. 在首页或调试代码中调用 Supabase 查询，确认 RLS 与 JWT 正常。  
 5. 用测试卡走通一次 PaymentIntent + Payment Sheet（需先实现服务端下发 `client_secret`）。

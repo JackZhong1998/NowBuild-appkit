@@ -12,6 +12,8 @@
 - Xcode **16+**（与 [Clerk iOS SDK](https://github.com/clerk/clerk-ios) 一致）
 - Swift **5.10+**
 
+在 Xcode 中 **File → Open** 打开本仓库根目录的 `Package.swift`，选择 **iOS** 模拟器或真机进行编译。本包仅面向 iOS，命令行 `swift build` 在默认宿主环境下可能无法通过（Stripe / Clerk 依赖 UIKit）。
+
 ## 快速开始
 
 ### 1. 添加 Swift Package
@@ -85,7 +87,7 @@ StripePaymentPresenter.presentPaymentSheet(
 | `MobileStackConfiguration` | 从 plist 或代码加载密钥与 URL |
 | `MobileStackRuntime` | 一次性初始化 Clerk / Supabase / Stripe |
 | `MobileStackAuthGateView` | 未登录展示 Clerk `AuthView` |
-| `MobileStackMainShellView` | 默认「首页 + 账户」Tab |
+| `MobileStackMainShellView` | 默认「首页 + 支付示例 + 账户」Tab |
 | `MobileStackRootExperienceView` | 上述组合并注入 `Clerk` 与 Supabase 环境 |
 | `DefaultHomeView` | 可替换的示例首页 |
 | `StripePaymentPresenter` | 弹出 Payment Sheet |
@@ -98,7 +100,7 @@ StripePaymentPresenter.presentPaymentSheet(
 
 ## English summary
 
-**OpenMobileStack** is a SwiftPM library that wires **Clerk** (auth + built-in profile UI), **Supabase** (PostgREST/Storage/Functions/Realtime using a Clerk JWT via `SupabaseClientOptions.AuthOptions.accessToken`), and **Stripe Payment Sheet** helpers. Defaults: **Home + Account** tabs.
+**OpenMobileStack** is a SwiftPM library that wires **Clerk** (auth + built-in profile UI), **Supabase** (PostgREST/Storage/Functions/Realtime using a Clerk JWT via `SupabaseClientOptions.AuthOptions.accessToken`), and **Stripe Payment Sheet** helpers. Defaults: **Home + Billing demo + Account** tabs.
 
 - **Full setup (EN)** → [docs/CONFIGURATION.en.md](docs/CONFIGURATION.en.md)  
 - **Full setup (中文)** → [docs/CONFIGURATION.zh-CN.md](docs/CONFIGURATION.zh-CN.md)

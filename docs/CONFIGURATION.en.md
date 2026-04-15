@@ -15,7 +15,7 @@ This guide walks through wiring **Clerk**, **Supabase**, and **Stripe** into a n
 
 - Create an application in the [Clerk Dashboard](https://dashboard.clerk.com).  
 - Copy the **Publishable key** into `CLERK_PUBLISHABLE_KEY`.  
-- Complete the **Clerk ↔ Supabase** integration so Clerk can mint JWTs Supabase trusts. Note the **JWT template name** (often `supabase`) and put it in `SUPABASE_JWT_TEMPLATE`.  
+- Complete the **Clerk ↔ Supabase** integration so Clerk can mint JWTs Supabase trusts. Note the **JWT template name** (often `supabase`) and put it in `CLERK_JWT_TEMPLATE_SUPABASE` (optional; defaults to `supabase`).  
 - Configure OAuth / native providers as needed (Sign in with Apple, Google, etc.).
 
 `MobileStackRuntime` calls `Clerk.configure(publishableKey:)` once. `MobileStackRootExperienceView` injects `Clerk.shared` for `AuthView` and `UserProfileView`.
@@ -41,7 +41,7 @@ See [README.md](../README.md) and [Examples/OpenMobileStackDemo/DemoApp.swift](.
 
 1. Load `MobileStackConfiguration` (usually `loadSecretsPlist()`).  
 2. `MobileStackRuntime(configuration:)` in `App.init()`.  
-3. `MobileStackRootExperienceView(supabase:runtime.supabase) { … }` as the root view.
+3. `MobileStackRootExperienceView(runtime: runtime) { … }` as the root view.
 
 ## 6. Troubleshooting
 
