@@ -37,16 +37,16 @@ import SwiftUI
 
 @main
 struct MyApp: App {
-    @State private var runtime: MobileStackRuntime
+    private let runtime: MobileStackRuntime
 
     init() {
         let config = try! MobileStackConfiguration.loadSecretsPlist()
-        _runtime = State(wrappedValue: MobileStackRuntime(configuration: config))
+        runtime = MobileStackRuntime(configuration: config)
     }
 
     var body: some Scene {
         WindowGroup {
-            MobileStackRootExperienceView(runtime: runtime) {
+            MobileStackRootExperienceView(supabase: runtime.supabase) {
                 DefaultHomeView() // 或你自己的首页
             }
         }

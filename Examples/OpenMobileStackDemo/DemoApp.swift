@@ -7,7 +7,7 @@ import SwiftUI
 /// 4. 用下面代码替换 Xcode 生成的 `App` 结构体（或合并到你的 `@main`）。
 @main
 struct OpenMobileStackDemoApp: App {
-    @State private var runtime: MobileStackRuntime
+    private let runtime: MobileStackRuntime
 
     init() {
         let configuration = (try? MobileStackConfiguration.loadSecretsPlist()) ?? MobileStackConfiguration(
@@ -16,14 +16,14 @@ struct OpenMobileStackDemoApp: App {
             supabaseAnonKey: "REPLACE_ME",
             supabaseJWTTemplateName: "supabase",
             stripePublishableKey: "",
-            paymentMerchantDisplayName: "Demo"
+            stripeMerchantDisplayName: "Demo"
         )
-        _runtime = State(wrappedValue: MobileStackRuntime(configuration: configuration))
+        runtime = MobileStackRuntime(configuration: configuration)
     }
 
     var body: some Scene {
         WindowGroup {
-            MobileStackRootExperienceView(runtime: runtime) {
+            MobileStackRootExperienceView(supabase: runtime.supabase) {
                 DefaultHomeView()
             }
         }
